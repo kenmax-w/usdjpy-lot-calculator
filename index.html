@@ -77,8 +77,10 @@ window.SITE_CONFIG = {
     --on-brand: #ffffff;
     --danger: #b42318;
     --danger-soft: rgba(180, 35, 24, 0.09);
+    --on-danger: #ffffff;
     --warn: #b54708;
     --warn-soft: rgba(181, 71, 8, 0.10);
+    --on-warn: #ffffff;
     --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
@@ -97,8 +99,10 @@ window.SITE_CONFIG = {
       --on-brand: #04211e;
       --danger: #f5837a;
       --danger-soft: rgba(245, 131, 122, 0.13);
+      --on-danger: #2a0b08;
       --warn: #f0b357;
       --warn-soft: rgba(240, 179, 87, 0.13);
+      --on-warn: #241a05;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -429,6 +433,102 @@ window.SITE_CONFIG = {
   .pr-card .go { font-size: 13px; font-weight: 700; color: var(--brand); }
   .pr-note { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
 
+  /* ---------- entry memo（エントリー前 根拠メモ） ---------- */
+  .memo-card {
+    margin-top: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    min-width: 0;
+  }
+  .memo-title { font-size: 16px; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.01em; line-height: 1.45; }
+  .memo-lead { margin: 0 0 14px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .memo-form { padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-2); margin-bottom: 14px; min-width: 0; }
+  .memo-field { margin-bottom: 12px; }
+  .memo-field:last-child { margin-bottom: 0; }
+  .memo-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .memo-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .dir-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .dir-btn {
+    appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-family: var(--sans); font-size: 13.5px; font-weight: 800; line-height: 1.3;
+    min-height: 40px; padding: 8px 6px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+    transition: background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .dir-btn:hover { color: var(--ink); }
+  .dir-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .dir-btn.buy.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  .dir-btn.sell.active { background: var(--danger); border-color: var(--danger); color: var(--on-danger); }
+  .dir-btn.wait.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .memo-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .memo-chip-row .chip { font-family: var(--sans); font-size: 12px; }
+  .memo-textarea {
+    display: block; width: 100%; min-height: 88px; padding: 11px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6; resize: vertical; outline: none;
+  }
+  .memo-textarea::placeholder { color: var(--muted); opacity: .85; font-size: 13px; }
+  .memo-textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .memo-textarea.invalid { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+  .memo-save-btn { width: 100%; }
+  .memo-snap-note { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+  .memo-list-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .memo-summary { margin: 0; font-size: 13px; font-weight: 800; }
+  .memo-csv-btn { flex: 0 0 auto; padding: 9px 12px; min-height: 38px; font-size: 12.5px; }
+  .memo-filter { margin-bottom: 12px; }
+  .memo-filter .chip { font-family: var(--sans); }
+  .memo-list { display: flex; flex-direction: column; gap: 10px; }
+  .memo-item { border: 1px solid var(--line); border-radius: 13px; padding: 12px 13px; background: var(--surface-2); min-width: 0; }
+  .memo-item-top { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+  .memo-when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .memo-datetime { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .memo-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; border: 1px solid transparent; line-height: 1.5; }
+  .memo-badge.mode-strict { background: var(--brand-soft); color: var(--brand-ink); }
+  .memo-badge.mode-free { background: var(--surface); color: var(--muted); border-color: var(--line); }
+  .memo-badge.dir-buy { background: var(--brand); color: var(--on-brand); }
+  .memo-badge.dir-sell { background: var(--danger); color: var(--on-danger); }
+  .memo-badge.dir-wait { background: var(--ink); color: var(--bg); }
+  .memo-snaps { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .memo-snap { font-size: 11px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 3px 8px; white-space: nowrap; }
+  .memo-snap b { font-family: var(--mono); color: var(--ink); font-weight: 700; }
+  .memo-text { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  .memo-review { margin: 8px 0 0; padding: 7px 9px; border-radius: 9px; background: var(--brand-soft); color: var(--brand-ink); font-size: 12px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+  .memo-item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .memo-status { display: flex; flex-wrap: wrap; gap: 4px; }
+  .status-btn {
+    appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    font-family: var(--sans); font-size: 11.5px; font-weight: 700; padding: 4px 9px; min-height: 32px;
+    border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .status-btn:hover { border-color: var(--brand); color: var(--brand-ink); }
+  .status-btn.active[data-status="未決済"] { background: var(--surface); border-color: var(--muted); color: var(--ink); font-weight: 800; }
+  .status-btn.active[data-status="利確"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  .status-btn.active[data-status="損切り"] { background: var(--danger); border-color: var(--danger); color: var(--on-danger); }
+  .status-btn.active[data-status="見送り"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .memo-actions { display: flex; gap: 6px; margin-left: auto; }
+  .memo-mini-btn {
+    appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    font-family: var(--sans); font-size: 11.5px; font-weight: 700; padding: 5px 10px; min-height: 32px;
+    border-radius: 8px; cursor: pointer; white-space: nowrap;
+  }
+  .memo-mini-btn:hover { border-color: var(--brand); color: var(--brand-ink); }
+  .memo-mini-btn.danger { color: var(--danger); }
+  .memo-mini-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+  .memo-mini-btn.danger.armed { background: var(--danger); border-color: var(--danger); color: var(--on-danger); }
+  .memo-edit { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .memo-input {
+    display: block; width: 100%; margin-top: 8px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; outline: none;
+  }
+  .memo-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .memo-edit-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .memo-edit-actions .btn { flex: 1 1 110px; min-height: 40px; padding: 9px 12px; font-size: 12.5px; }
+  .memo-empty { margin: 10px 0 0; padding: 14px; border: 1px dashed var(--line); border-radius: 12px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6; }
+  .memo-note { margin: 12px 0 0; font-size: 11px; color: var(--muted); line-height: 1.6; }
+
   /* ---------- footer ---------- */
   .foot {
     margin-top: 26px;
@@ -495,7 +595,7 @@ window.SITE_CONFIG = {
     <ul class="trust">
       <li>登録不要</li>
       <li>完全無料</li>
-      <li>端末内だけで計算（送信なし）</li>
+      <li>端末内だけで計算・保存（送信なし）</li>
     </ul>
   </header>
 
@@ -696,6 +796,63 @@ window.SITE_CONFIG = {
       </div>
     </section>
 
+    <!-- エントリー前 根拠メモ（端末内に保存） -->
+    <section class="memo-card" id="memoSection" aria-labelledby="memoTitle">
+      <h2 class="memo-title" id="memoTitle">📝 エントリー前 根拠メモ（端末内に保存）</h2>
+      <p class="memo-lead">エントリーする前に「なぜ入るか」をメモしておくと、あとから結果と一緒に振り返れます。保存時点の計算条件（ロット・損切り幅・実質リスクなど）も自動で記録します。</p>
+
+      <div class="memo-form">
+        <div class="memo-field">
+          <div class="memo-label-row"><span class="memo-label">売買方向（ワンタップ切替）</span></div>
+          <div class="dir-switch" id="memoDirs" role="group" aria-label="売買方向">
+            <button type="button" class="dir-btn buy active" data-dir="買い" aria-pressed="true">買い</button>
+            <button type="button" class="dir-btn sell" data-dir="売り" aria-pressed="false">売り</button>
+            <button type="button" class="dir-btn wait" data-dir="見送り" aria-pressed="false">見送り</button>
+          </div>
+        </div>
+
+        <div class="memo-field">
+          <div class="memo-label-row">
+            <span class="memo-label">根拠クイックタグ</span>
+            <span class="label-sub">タップでメモ欄に追記（複数可）</span>
+          </div>
+          <div class="memo-chip-row" id="memoTags">
+            <button type="button" class="chip" data-tag="1時間足トレンド一致" aria-pressed="false">1時間足トレンド一致</button>
+            <button type="button" class="chip" data-tag="押し目・戻り目" aria-pressed="false">押し目・戻り目</button>
+            <button type="button" class="chip" data-tag="EMA反発" aria-pressed="false">EMA反発</button>
+            <button type="button" class="chip" data-tag="節目・高安" aria-pressed="false">節目・高安</button>
+            <button type="button" class="chip" data-tag="指標通過後" aria-pressed="false">指標通過後</button>
+          </div>
+        </div>
+
+        <div class="memo-field">
+          <div class="memo-label-row">
+            <label class="memo-label" for="memoText">根拠メモ</label>
+            <span class="label-sub" id="memoCount">0文字</span>
+          </div>
+          <textarea id="memoText" class="memo-textarea" rows="3" placeholder="例：1時間足下降トレンド。15分足61.8%戻り（161.63）で上ヒゲ反発。損切り10pips固定で161.73超え。"></textarea>
+        </div>
+
+        <button type="button" class="btn memo-save-btn" id="memoSaveBtn">この条件と根拠を保存する</button>
+        <p class="memo-snap-note" id="memoSnapNote">保存される条件は計算結果を反映します。</p>
+      </div>
+
+      <div class="memo-list-head">
+        <p class="memo-summary" id="memoSummary" aria-live="polite">保存 0件</p>
+        <button type="button" class="btn ghost memo-csv-btn" id="memoCsvBtn">CSV書き出し</button>
+      </div>
+      <div class="memo-chip-row memo-filter" id="memoFilter" role="group" aria-label="結果で絞り込み">
+        <button type="button" class="chip active" data-filter="all" aria-pressed="true">すべて</button>
+        <button type="button" class="chip" data-filter="未決済" aria-pressed="false">未決済</button>
+        <button type="button" class="chip" data-filter="利確" aria-pressed="false">利確</button>
+        <button type="button" class="chip" data-filter="損切り" aria-pressed="false">損切り</button>
+        <button type="button" class="chip" data-filter="見送り" aria-pressed="false">見送り</button>
+      </div>
+      <div class="memo-list" id="memoList" aria-live="polite"></div>
+      <p class="memo-empty" id="memoEmpty">まだ保存されたメモはありません。エントリー前に根拠を一行でも残しておくと、あとで振り返りやすくなります。</p>
+      <p class="memo-note">※ メモはこの端末のブラウザ内にのみ保存され、外部へ送信されません。ブラウザの履歴・データ削除で消えるため、大事な記録はCSVでバックアップしてください。</p>
+    </section>
+
     <!-- 使い方 -->
     <section class="howto" aria-labelledby="howtoTitle">
       <h2 id="howtoTitle">使い方（3ステップ）</h2>
@@ -827,7 +984,7 @@ window.SITE_CONFIG = {
       <li>将来の利益や<strong>元本を保証するものではありません</strong>。FX取引は元本割れのリスクがあり、相場の急変時には証拠金を超える損失が生じる場合があります。</li>
       <li>計算にはスプレッド・スワップ・手数料・スリッページを含みません。必要証拠金や取引条件は各社によって異なります。</li>
       <li>表示された数値は入力条件にもとづく計算結果であり、実際の約定や損益を保証するものではありません。取引の判断と結果は<strong>ご自身の責任</strong>でお願いします。</li>
-      <li>入力内容はお使いの端末（ブラウザ）内だけで計算され、当ページのサーバーへ送信・保存されることはありません。ブラウザの設定により、入力値が端末内に保存される場合があります（「初期値に戻す」で消去できます）。</li>
+      <li>入力内容はお使いの端末（ブラウザ）内だけで計算され、当ページのサーバーへ送信・保存されることはありません。ブラウザの設定により、入力値が端末内に保存される場合があります（「初期値に戻す」で消去できます）。エントリー前の根拠メモも端末内（ブラウザのlocalStorage）にのみ保存され、サーバーへ送信されません。</li>
     </ul>
     <p class="copy" id="copyright">© 2026 ドル円 ロット計算ツール</p>
   </footer>
@@ -1135,6 +1292,7 @@ window.SITE_CONFIG = {
     };
 
     updateChips();
+    updateMemoHint();
   }
 
   KEYS.forEach(function (k) {
@@ -1241,6 +1399,443 @@ window.SITE_CONFIG = {
     window.open(url, '_blank', 'noopener,noreferrer');
     toast('Xの投稿画面を開きました');
   });
+
+  /* ---------- エントリー前 根拠メモ（端末内に保存・振り返り） ---------- */
+  var MEMO_KEY = 'usdjpy_lot_calc_entry_memos_v1';
+  var MEMO_STATUSES = ['未決済', '利確', '損切り', '見送り'];
+  var MEMO_DIRECTIONS = ['買い', '売り', '見送り'];
+  var memoEls = null;
+  var memoState = { dir: '買い', filter: 'all', items: [] };
+  var deleteArm = { id: null, timer: null };
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtDateTime(d) {
+    return d.getFullYear() + '/' + pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) +
+      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function memoStorageGet() {
+    try { return window.localStorage.getItem(MEMO_KEY); } catch (e) { return null; }
+  }
+  function memoStorageSet(items) {
+    try { window.localStorage.setItem(MEMO_KEY, JSON.stringify(items)); return true; } catch (e) { return false; }
+  }
+  function sanitizeMemoItem(x) {
+    var dirOk = x.direction === '売り' || x.direction === '見送り';
+    var stOk = x.status === '利確' || x.status === '損切り' || x.status === '見送り';
+    return {
+      id: String(x.id || ('m' + Math.random().toString(36).slice(2))),
+      createdAt: String(x.createdAt == null ? '' : x.createdAt),
+      createdTs: Number(x.createdTs) || 0,
+      mode: x.mode === 'free' ? 'free' : 'strict',
+      balance: Number(x.balance) || 0,
+      lots: String(x.lots == null ? '0.00' : x.lots),
+      units: Number(x.units) || 0,
+      rate: Number(x.rate) || 0,
+      slPips: Number(x.slPips) || 0,
+      tpPips: Number(x.tpPips) || 0,
+      actualRiskPct: Number(x.actualRiskPct) || 0,
+      direction: dirOk ? x.direction : '買い',
+      memo: String(x.memo == null ? '' : x.memo),
+      review: String(x.review == null ? '' : x.review),
+      status: stOk ? x.status : '未決済'
+    };
+  }
+  function loadMemoItems() {
+    var raw = memoStorageGet();
+    if (!raw) return [];
+    try {
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (x) { return x && typeof x === 'object'; }).map(sanitizeMemoItem);
+    } catch (e) {
+      return [];
+    }
+  }
+  function fmtLotsText(v) {
+    var n = Number(v);
+    return isFinite(n) ? n.toFixed(2) : '0.00';
+  }
+  function fmtRateText(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) return '—';
+    return n.toLocaleString('ja-JP', { maximumFractionDigits: 3 });
+  }
+  function fmtPipsText(v) {
+    var n = Number(v);
+    return isFinite(n) ? n.toLocaleString('ja-JP', { maximumFractionDigits: 2 }) : '—';
+  }
+  function memoEl(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function updateMemoHint() {
+    if (!memoEls || !memoEls.snapNote || !last) return;
+    memoEls.snapNote.textContent = '保存される条件：' + (last.mode === 'strict' ? '徹底モード' : '自由設定') +
+      '・証拠金 ' + fmtYen(last.balance) + '・推奨 ' + last.lots + ' Lot・レート ' + fmtRateText(Number(els.rate.value)) +
+      '・SL ' + fmtPipsText(last.slPips) + ' / TP ' + fmtPipsText(last.tpPips) + ' pips・実質リスク ' + last.actualRiskPct.toFixed(2) + '%';
+  }
+
+  function memoSummaryText() {
+    var total = memoState.items.length;
+    var counts = { '利確': 0, '損切り': 0, '未決済': 0, '見送り': 0 };
+    memoState.items.forEach(function (it) { counts[it.status] = (counts[it.status] || 0) + 1; });
+    var parts = ['利確', '損切り', '未決済', '見送り']
+      .filter(function (s) { return counts[s] > 0; })
+      .map(function (s) { return s + ' ' + counts[s]; });
+    return '保存 ' + total + '件' + (parts.length ? '（' + parts.join('・') + '）' : '');
+  }
+
+  function memoDirectionClass(dir) {
+    return dir === '売り' ? 'dir-sell' : (dir === '見送り' ? 'dir-wait' : 'dir-buy');
+  }
+
+  function updateMemoTagStates() {
+    if (!memoEls) return;
+    var v = memoEls.text.value;
+    memoEls.tags.querySelectorAll('.chip').forEach(function (b) {
+      var on = v.indexOf(b.getAttribute('data-tag')) !== -1;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function updateMemoCount() {
+    if (!memoEls) return;
+    memoEls.count.textContent = memoEls.text.value.length + '文字';
+  }
+  function setMemoDirection(dir) {
+    if (MEMO_DIRECTIONS.indexOf(dir) === -1) return;
+    memoState.dir = dir;
+    memoEls.dirs.querySelectorAll('.dir-btn').forEach(function (b) {
+      var on = b.getAttribute('data-dir') === dir;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function appendMemoTag(tag) {
+    if (!memoEls) return;
+    var cur = memoEls.text.value;
+    var has = cur.split('\n').some(function (l) { return l.trim() === tag; });
+    if (!has) {
+      var base = cur.replace(/\s+$/, '');
+      memoEls.text.value = base ? base + '\n' + tag : tag;
+    }
+    memoEls.text.classList.remove('invalid');
+    updateMemoTagStates();
+    updateMemoCount();
+    memoEls.text.focus();
+    try { memoEls.text.setSelectionRange(memoEls.text.value.length, memoEls.text.value.length); } catch (e) {}
+  }
+
+  function disarmDelete() {
+    if (deleteArm.timer) { clearTimeout(deleteArm.timer); deleteArm.timer = null; }
+    if (deleteArm.id && memoEls) {
+      var cards = memoEls.list.querySelectorAll('.memo-item');
+      for (var i = 0; i < cards.length; i++) {
+        if (cards[i].getAttribute('data-id') === deleteArm.id) {
+          var prev = cards[i].querySelector('.memo-mini-btn[data-act="delete"]');
+          if (prev) { prev.textContent = '削除'; prev.classList.remove('armed'); }
+        }
+      }
+    }
+    deleteArm.id = null;
+  }
+  function handleMemoDelete(id, btn) {
+    if (deleteArm.id === id) {
+      disarmDelete();
+      memoState.items = memoState.items.filter(function (x) { return x.id !== id; });
+      if (!memoStorageSet(memoState.items)) { toast('保存できませんでした（ブラウザのストレージが使えないようです）'); return; }
+      renderMemoList();
+      toast('メモを削除しました');
+      return;
+    }
+    disarmDelete();
+    deleteArm.id = id;
+    btn.textContent = '削除する？';
+    btn.classList.add('armed');
+    deleteArm.timer = setTimeout(disarmDelete, 4000);
+  }
+
+  function setMemoStatus(id, st) {
+    if (MEMO_STATUSES.indexOf(st) === -1) return;
+    var item = null;
+    memoState.items.forEach(function (x) { if (x.id === id) item = x; });
+    if (!item) return;
+    if (item.status === st) { toast('結果はすでに「' + st + '」です'); return; }
+    var prev = item.status;
+    item.status = st;
+    if (!memoStorageSet(memoState.items)) { item.status = prev; toast('保存できませんでした'); return; }
+    renderMemoList();
+    toast('結果を「' + st + '」に更新しました');
+  }
+
+  function toggleMemoEdit(card, it) {
+    var existing = card.querySelector('.memo-edit');
+    if (existing) { existing.parentNode.removeChild(existing); return; }
+    memoEls.list.querySelectorAll('.memo-edit').forEach(function (e) { e.parentNode.removeChild(e); });
+
+    var panel = memoEl('div', 'memo-edit');
+    var ta = memoEl('textarea', 'memo-textarea memo-edit-text');
+    ta.rows = 3;
+    ta.setAttribute('placeholder', '根拠メモ');
+    ta.setAttribute('aria-label', '根拠メモを編集');
+    ta.value = it.memo;
+    panel.appendChild(ta);
+
+    var rv = memoEl('input', 'memo-input memo-edit-review');
+    rv.type = 'text';
+    rv.setAttribute('placeholder', '振り返り一言（任意）例：計画どおり利確。焦って早切りした。');
+    rv.setAttribute('aria-label', '振り返り一言');
+    rv.value = it.review || '';
+    panel.appendChild(rv);
+
+    var acts = memoEl('div', 'memo-edit-actions');
+    var saveBtn = memoEl('button', 'btn', '保存する');
+    saveBtn.type = 'button';
+    saveBtn.addEventListener('click', function () {
+      var newMemo = ta.value.trim();
+      if (!newMemo) { toast('根拠メモを入力してください'); ta.focus(); return; }
+      var prevMemo = it.memo, prevReview = it.review;
+      it.memo = newMemo;
+      it.review = rv.value.trim();
+      if (!memoStorageSet(memoState.items)) {
+        it.memo = prevMemo; it.review = prevReview;
+        toast('保存できませんでした');
+        return;
+      }
+      renderMemoList();
+      toast('メモを更新しました');
+    });
+    var cancelBtn = memoEl('button', 'btn ghost', 'キャンセル');
+    cancelBtn.type = 'button';
+    cancelBtn.addEventListener('click', function () { if (panel.parentNode) panel.parentNode.removeChild(panel); });
+    acts.appendChild(saveBtn);
+    acts.appendChild(cancelBtn);
+    panel.appendChild(acts);
+    card.appendChild(panel);
+    ta.focus();
+  }
+
+  function buildMemoCard(it) {
+    var card = memoEl('article', 'memo-item');
+    card.setAttribute('data-id', it.id);
+    card.setAttribute('data-status', it.status);
+
+    var top = memoEl('div', 'memo-item-top');
+    var when = memoEl('div', 'memo-when');
+    when.appendChild(memoEl('span', 'memo-datetime', it.createdAt || '—'));
+    when.appendChild(memoEl('span', 'memo-badge ' + (it.mode === 'strict' ? 'mode-strict' : 'mode-free'), it.mode === 'strict' ? '徹底' : '自由'));
+    when.appendChild(memoEl('span', 'memo-badge ' + memoDirectionClass(it.direction), it.direction));
+    top.appendChild(when);
+
+    var snaps = memoEl('div', 'memo-snaps');
+    function addSnap(label, value) {
+      var s = memoEl('span', 'memo-snap');
+      s.appendChild(document.createTextNode(label + ' '));
+      s.appendChild(memoEl('b', '', value));
+      snaps.appendChild(s);
+    }
+    addSnap('推奨', fmtLotsText(it.lots) + ' Lot');
+    addSnap('通貨数', fmtNum(it.units) + '通貨');
+    addSnap('証拠金', fmtYen(it.balance));
+    addSnap('レート', fmtRateText(it.rate));
+    addSnap('SL/TP', fmtPipsText(it.slPips) + '/' + fmtPipsText(it.tpPips) + ' pips');
+    addSnap('実質リスク', it.actualRiskPct.toFixed(2) + '%');
+    top.appendChild(snaps);
+    card.appendChild(top);
+
+    var body = memoEl('div', 'memo-item-body');
+    body.appendChild(memoEl('p', 'memo-text', it.memo));
+    if (it.review) body.appendChild(memoEl('p', 'memo-review', '🔎 振り返り：' + it.review));
+    card.appendChild(body);
+
+    var bottom = memoEl('div', 'memo-item-bottom');
+    var statusGroup = memoEl('div', 'memo-status');
+    statusGroup.setAttribute('role', 'group');
+    statusGroup.setAttribute('aria-label', '結果');
+    MEMO_STATUSES.forEach(function (st) {
+      var b = memoEl('button', 'status-btn' + (it.status === st ? ' active' : ''), st);
+      b.type = 'button';
+      b.setAttribute('data-status', st);
+      b.setAttribute('aria-pressed', it.status === st ? 'true' : 'false');
+      b.addEventListener('click', function () { setMemoStatus(it.id, st); });
+      statusGroup.appendChild(b);
+    });
+    bottom.appendChild(statusGroup);
+
+    var actions = memoEl('div', 'memo-actions');
+    var editBtn = memoEl('button', 'memo-mini-btn', '編集');
+    editBtn.type = 'button';
+    editBtn.setAttribute('data-act', 'edit');
+    editBtn.addEventListener('click', function () { toggleMemoEdit(card, it); });
+    var delBtn = memoEl('button', 'memo-mini-btn danger', '削除');
+    delBtn.type = 'button';
+    delBtn.setAttribute('data-act', 'delete');
+    delBtn.addEventListener('click', function () { handleMemoDelete(it.id, delBtn); });
+    actions.appendChild(editBtn);
+    actions.appendChild(delBtn);
+    bottom.appendChild(actions);
+    card.appendChild(bottom);
+
+    return card;
+  }
+
+  function renderMemoList() {
+    if (!memoEls) return;
+    deleteArm.id = null;
+    if (deleteArm.timer) { clearTimeout(deleteArm.timer); deleteArm.timer = null; }
+
+    var list = memoEls.list;
+    while (list.firstChild) list.removeChild(list.firstChild);
+
+    memoEls.summary.textContent = memoSummaryText();
+    memoEls.filter.querySelectorAll('.chip').forEach(function (b) {
+      var on = b.getAttribute('data-filter') === memoState.filter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    var total = memoState.items.length;
+    var visible = memoState.items.filter(function (it) {
+      return memoState.filter === 'all' || it.status === memoState.filter;
+    });
+
+    if (total === 0) {
+      memoEls.empty.textContent = 'まだ保存されたメモはありません。エントリー前に根拠を一行でも残しておくと、あとで振り返りやすくなります。';
+      memoEls.empty.hidden = false;
+    } else if (visible.length === 0) {
+      memoEls.empty.textContent = '「' + memoState.filter + '」に該当するメモはありません。';
+      memoEls.empty.hidden = false;
+    } else {
+      memoEls.empty.hidden = true;
+    }
+
+    visible.forEach(function (it) { list.appendChild(buildMemoCard(it)); });
+  }
+
+  function handleMemoSave() {
+    if (!memoEls) return;
+    var memo = memoEls.text.value.trim();
+    if (!memo) {
+      toast('根拠メモを入力してください');
+      memoEls.text.classList.add('invalid');
+      memoEls.text.focus();
+      return;
+    }
+    memoEls.text.classList.remove('invalid');
+    if (!last) return;
+    var now = new Date();
+    var item = {
+      id: 'm' + now.getTime().toString(36) + Math.random().toString(36).slice(2, 7),
+      createdAt: fmtDateTime(now),
+      createdTs: now.getTime(),
+      mode: last.mode === 'free' ? 'free' : 'strict',
+      balance: last.balance,
+      lots: last.lots,
+      units: last.units,
+      rate: Math.max(0, Number(els.rate.value) || 0),
+      slPips: last.slPips,
+      tpPips: last.tpPips,
+      actualRiskPct: last.actualRiskPct,
+      direction: memoState.dir,
+      memo: memo,
+      review: '',
+      status: '未決済'
+    };
+    memoState.items.unshift(item);
+    if (!memoStorageSet(memoState.items)) {
+      memoState.items.shift();
+      toast('保存できませんでした（ブラウザのストレージが使えないようです）');
+      return;
+    }
+    memoEls.text.value = '';
+    updateMemoTagStates();
+    updateMemoCount();
+    memoState.filter = 'all';
+    renderMemoList();
+    toast('根拠メモを保存しました');
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function exportMemoCsv() {
+    if (!memoState.items.length) { toast('書き出すメモがありません'); return; }
+    var header = ['日時', '方向', '結果', 'モード', '証拠金', '推奨ロット', '通貨数', '想定レート', '損切りpips', '利確pips', '実質リスク%', '根拠メモ', '振り返り一言'];
+    var rows = [header];
+    memoState.items.forEach(function (it) {
+      rows.push([
+        it.createdAt, it.direction, it.status, it.mode === 'strict' ? '徹底' : '自由',
+        it.balance, fmtLotsText(it.lots), it.units, it.rate,
+        it.slPips, it.tpPips, it.actualRiskPct.toFixed(2), it.memo, it.review
+      ]);
+    });
+    var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var now = new Date();
+    var name = 'entry_memo_' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + '_' +
+      pad2(now.getHours()) + pad2(now.getMinutes()) + '.csv';
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('CSVを書き出しました');
+  }
+
+  (function initMemo() {
+    var section = document.getElementById('memoSection');
+    if (!section) return;
+    memoEls = {
+      section: section,
+      dirs: document.getElementById('memoDirs'),
+      tags: document.getElementById('memoTags'),
+      text: document.getElementById('memoText'),
+      count: document.getElementById('memoCount'),
+      saveBtn: document.getElementById('memoSaveBtn'),
+      snapNote: document.getElementById('memoSnapNote'),
+      summary: document.getElementById('memoSummary'),
+      csvBtn: document.getElementById('memoCsvBtn'),
+      filter: document.getElementById('memoFilter'),
+      list: document.getElementById('memoList'),
+      empty: document.getElementById('memoEmpty')
+    };
+    memoState.items = loadMemoItems();
+
+    memoEls.dirs.querySelectorAll('.dir-btn').forEach(function (b) {
+      b.addEventListener('click', function () { setMemoDirection(b.getAttribute('data-dir')); });
+    });
+    memoEls.tags.querySelectorAll('.chip').forEach(function (b) {
+      b.addEventListener('click', function () { appendMemoTag(b.getAttribute('data-tag')); });
+    });
+    memoEls.text.addEventListener('input', function () {
+      memoEls.text.classList.remove('invalid');
+      updateMemoTagStates();
+      updateMemoCount();
+    });
+    memoEls.saveBtn.addEventListener('click', handleMemoSave);
+    memoEls.csvBtn.addEventListener('click', exportMemoCsv);
+    memoEls.filter.querySelectorAll('.chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        memoState.filter = b.getAttribute('data-filter') || 'all';
+        renderMemoList();
+      });
+    });
+
+    setMemoDirection(memoState.dir);
+    updateMemoTagStates();
+    updateMemoCount();
+    updateMemoHint();
+    renderMemoList();
+  })();
 
   /* ---------- SITE_CONFIG の反映 ---------- */
   (function renderOperator() {
