@@ -32,8 +32,8 @@ window.SITE_CONFIG = {
 };
 </script>
 
-<title>ドル円 ロット計算ツール｜資金管理から推奨ロットと必要証拠金を計算</title>
-<meta name="description" content="口座資金・許容リスク・損切り幅（pips）から、ドル円の推奨ロットと必要証拠金を計算する無料ツール。登録不要、入力内容は端末内だけで計算されサーバーへ送信されません。連敗時の残高シミュレーション付き。">
+<title>ドル円 ロット計算ツール｜証拠金から推奨ロットと必要証拠金を計算</title>
+<meta name="description" content="証拠金・許容リスク・損切り幅（pips）から、ドル円の推奨適正ロットと必要証拠金を計算する無料ツール。2%ルール・10pips徹底モードと証拠金余力ガードで資金を守ります。登録不要、入力内容は端末内だけで計算されサーバーへ送信されません。連敗時の残高シミュレーション付き。">
 <meta name="robots" content="index,follow">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#0f766e">
@@ -42,11 +42,11 @@ window.SITE_CONFIG = {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ドル円 ロット計算ツール">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="ドル円 ロット計算ツール｜資金管理から推奨ロットと必要証拠金を計算">
-<meta property="og:description" content="口座資金・許容リスク・損切り幅から、ドル円の推奨ロット・必要証拠金・実効レバレッジを計算。登録不要・完全無料・端末内だけで計算。">
+<meta property="og:title" content="ドル円 ロット計算ツール｜証拠金から推奨ロットと必要証拠金を計算">
+<meta property="og:description" content="証拠金・許容リスク・損切り幅から、ドル円の推奨適正ロット・必要証拠金・証拠金使用率・資金ダメージを計算。2%・10pips徹底モード付き。登録不要・完全無料・端末内だけで計算。">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ドル円 ロット計算ツール｜資金管理から推奨ロットと必要証拠金を計算">
-<meta name="twitter:description" content="口座資金・許容リスク・損切り幅から、ドル円の推奨ロット・必要証拠金・実効レバレッジを計算。登録不要・完全無料・端末内だけで計算。">
+<meta name="twitter:title" content="ドル円 ロット計算ツール｜証拠金から推奨ロットと必要証拠金を計算">
+<meta name="twitter:description" content="証拠金・許容リスク・損切り幅から、ドル円の推奨適正ロット・必要証拠金・証拠金使用率・資金ダメージを計算。2%・10pips徹底モード付き。登録不要・完全無料・端末内だけで計算。">
 
 <script type="application/ld+json">
 {
@@ -223,6 +223,36 @@ window.SITE_CONFIG = {
   .alert.warn { background: var(--warn-soft); color: var(--warn); }
   .alert.danger { background: var(--danger-soft); color: var(--danger); }
 
+  /* ---------- safety guard / damage visualization ---------- */
+  .guard-banner {
+    margin-top: 12px; padding: 10px 12px; border-radius: 11px;
+    background: var(--brand-soft); border: 1px solid var(--line); border-left: 4px solid var(--brand);
+    color: var(--brand-ink); font-size: 12px; font-weight: 600; line-height: 1.55;
+  }
+  .guard-banner strong { font-weight: 800; }
+  .guard-banner .arrow { font-family: var(--mono); font-weight: 800; }
+  .stat-sub { margin-top: 2px; font-size: 10.5px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat-sub b { color: var(--ink); font-family: var(--mono); font-weight: 700; }
+  .usage { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+  .usage-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .usage-label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .usage-label b { font-family: var(--mono); font-size: 13.5px; color: var(--ink); }
+  .usage-left { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .usage-left b { font-family: var(--mono); color: var(--ink); }
+  .usage-track { position: relative; height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .usage-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--brand); transition: width .18s ease, background .18s ease; }
+  .usage-fill.amber { background: var(--warn); }
+  .usage-fill.red { background: var(--danger); }
+  .usage-ticks { position: relative; height: 15px; margin-top: 2px; }
+  .usage-tick { position: absolute; top: 2px; transform: translateX(-50%); font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+  .usage-tick::before { content: ""; position: absolute; left: 50%; top: -3px; width: 1px; height: 4px; background: var(--muted); opacity: 0.55; }
+  .usage-legend { margin: 2px 0 0; font-size: 10px; color: var(--muted); line-height: 1.45; }
+  .streak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .streak-card { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--brand-soft); min-width: 0; }
+  .streak-k { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+  .streak-v { font-family: var(--mono); font-size: 20px; font-weight: 800; color: var(--brand-ink); line-height: 1.15; }
+  .streak-sub { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   /* ---------- form ---------- */
   .section-title { font-size: 13px; font-weight: 800; margin: 0 0 12px; letter-spacing: 0.01em; }
   .section-title.with-action { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -234,7 +264,9 @@ window.SITE_CONFIG = {
   }
   .field { margin-bottom: 14px; }
   .field:last-child { margin-bottom: 0; }
-  .field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .head-meta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .label-sub { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 4px; }
   label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
   input[type="number"], select {
     width: 100%;
@@ -257,6 +289,8 @@ window.SITE_CONFIG = {
     padding-right: 34px;
   }
   input[type="number"]:focus, select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  input[type="number"]:disabled { opacity: 0.78; background: var(--surface); border-style: dashed; cursor: not-allowed; }
+  input[type="number"]:disabled:focus { box-shadow: none; border-color: var(--line); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
   .chip {
     border: 1px solid var(--line);
@@ -273,6 +307,36 @@ window.SITE_CONFIG = {
   }
   .chip:hover { border-color: var(--brand); color: var(--brand); }
   .chip.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); }
+  .chip:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+  /* ---------- mode switch / lock / guard ---------- */
+  .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; margin-bottom: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; }
+  .mode-btn {
+    appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-family: var(--sans); font-size: 12.5px; font-weight: 800; line-height: 1.3;
+    min-height: 40px; padding: 8px 6px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+    transition: background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .mode-btn:hover { color: var(--brand-ink); }
+  .mode-btn.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22); }
+  .mode-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .mode-note { margin: 0 0 14px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  .lock-badge {
+    display: inline-flex; align-items: center; flex: 0 0 auto; padding: 2px 8px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand-ink); border: 1px solid transparent;
+    font-size: 10.5px; font-weight: 800; white-space: nowrap;
+  }
+  .guard-toggle { margin: 0 0 14px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+  .guard-switch { display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0; font-weight: 400; color: var(--ink); }
+  .guard-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .guard-track { position: relative; flex: 0 0 auto; width: 40px; height: 24px; border-radius: 999px; background: var(--line); transition: background .15s ease; }
+  .guard-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform .15s ease; }
+  .guard-switch input:checked + .guard-track { background: var(--brand); }
+  .guard-switch input:checked + .guard-track .guard-knob { transform: translateX(16px); }
+  .guard-switch input:focus-visible + .guard-track { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .guard-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .guard-copy strong { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .guard-copy small { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   @media (max-width: 429px) { .row2 { grid-template-columns: 1fr; } }
 
@@ -427,7 +491,7 @@ window.SITE_CONFIG = {
   <header class="site-head">
     <p class="eyebrow">USD/JPY · Free Tool</p>
     <h1>ドル円 ロット計算ツール</h1>
-    <p class="tagline">口座資金と許容リスクから、損切りしても無理のないロットを計算します。</p>
+    <p class="tagline">証拠金と2%ルールから、損切りしても無理のない適正ロットを計算します。</p>
     <ul class="trust">
       <li>登録不要</li>
       <li>完全無料</li>
@@ -442,29 +506,59 @@ window.SITE_CONFIG = {
       <!-- 結果 -->
       <div class="card result" aria-live="polite">
         <div class="result-top">
-          <span class="result-label">推奨ポジション（安全側）</span>
+          <span class="result-label">推奨適正ロット（安全側）</span>
           <span class="unit-hint" id="lotUnitLabel">1万通貨 = 1 Lot</span>
         </div>
-        <div class="hero-value" id="recLots">5.00 Lot</div>
-        <div class="hero-sub" id="recUnits">50,000 通貨（5.00万通貨）</div>
-        <div class="hero-sub" id="recRr" style="margin-top:2px;">損益レシオ 1 : 2.0</div>
+        <div class="hero-value" id="recLots">6.21 Lot</div>
+        <div class="hero-sub" id="recUnits">62,100 通貨（6.21万通貨）</div>
+        <div class="hero-sub" id="recRr" style="margin-top:2px;">損益レシオ 1 : 4.0</div>
+
+        <div class="guard-banner" id="guardBanner"><strong>🛡️ 証拠金安全ガード作動中</strong>：<span id="guardDetail">理論 10.00 Lot → 6.21 Lot（証拠金使用率80%上限・実質リスク 1.24%）</span></div>
+
+        <div class="usage" id="usageBox">
+          <div class="usage-head">
+            <span class="usage-label">証拠金使用率 <b id="usagePct">80.0%</b></span>
+            <span class="usage-left">余力 <b id="usageLeft">¥100,076</b></span>
+          </div>
+          <div class="usage-track" id="usageTrack" role="progressbar" aria-label="証拠金使用率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><div class="usage-fill amber" id="usageFill" style="width:80%"></div></div>
+          <div class="usage-ticks" aria-hidden="true">
+            <span class="usage-tick" style="left:60%;">60%</span>
+            <span class="usage-tick" style="left:85%;">85%</span>
+          </div>
+          <p class="usage-legend">バーの色：緑（〜60%）／琥珀（60〜85%）／赤（85%〜）</p>
+        </div>
+
+        <div class="streak-grid">
+          <div class="streak-card">
+            <div class="streak-k">5連敗しても残る資金</div>
+            <div class="streak-v" id="left5">93.9%</div>
+            <div class="streak-sub" id="left5yen">¥469,712</div>
+          </div>
+          <div class="streak-card">
+            <div class="streak-k">10連敗しても残る資金</div>
+            <div class="streak-v" id="left10">88.3%</div>
+            <div class="streak-sub" id="left10yen">¥441,258</div>
+          </div>
+        </div>
 
         <div class="stats">
           <div class="stat">
-            <div class="stat-k">損切り時の損失額</div>
-            <div class="stat-v danger" id="riskYen">-¥10,000</div>
+            <div class="stat-k">1回の最大損失額</div>
+            <div class="stat-v danger" id="riskYen">-¥6,210</div>
+            <div class="stat-sub" id="riskSub">実質リスク <b>1.24%</b></div>
           </div>
           <div class="stat">
             <div class="stat-k">利確時の利益目安</div>
-            <div class="stat-v brand" id="rewardYen">+¥20,000</div>
+            <div class="stat-v brand" id="rewardYen">+¥24,840</div>
+            <div class="stat-sub" id="rewardSub">利確 40pips・損益比 <b>1 : 4.0</b></div>
           </div>
           <div class="stat">
             <div class="stat-k" id="marginLabel">必要証拠金（25倍）</div>
-            <div class="stat-v" id="marginYen">¥300,000</div>
+            <div class="stat-v" id="marginYen">¥399,924</div>
           </div>
           <div class="stat">
             <div class="stat-k">実効レバレッジ</div>
-            <div class="stat-v" id="effLev">15.00 倍</div>
+            <div class="stat-v" id="effLev">20.00 倍</div>
           </div>
         </div>
 
@@ -478,10 +572,10 @@ window.SITE_CONFIG = {
               <tr><th>連敗数</th><th>残高</th><th>減少率</th></tr>
             </thead>
             <tbody id="ddBody">
-              <tr><td>3連敗後</td><td>¥470,596</td><td class="drop">-5.9%</td></tr>
-              <tr><td>5連敗後</td><td>¥451,960</td><td class="drop">-9.6%</td></tr>
-              <tr><td>10連敗後</td><td>¥408,536</td><td class="drop">-18.3%</td></tr>
-              <tr><td>20連敗後</td><td>¥333,804</td><td class="drop">-33.2%</td></tr>
+              <tr><td>3連敗後</td><td>¥481,600</td><td class="drop">-3.7%</td></tr>
+              <tr><td>5連敗後</td><td>¥469,712</td><td class="drop">-6.1%</td></tr>
+              <tr><td>10連敗後</td><td>¥441,258</td><td class="drop">-11.7%</td></tr>
+              <tr><td>20連敗後</td><td>¥389,418</td><td class="drop">-22.1%</td></tr>
             </tbody>
           </table>
         </div>
@@ -500,8 +594,15 @@ window.SITE_CONFIG = {
           <button type="button" class="link-btn" id="resetBtn">初期値に戻す</button>
         </p>
 
+        <!-- モード切替 -->
+        <div class="mode-switch" role="group" aria-label="モード切替">
+          <button type="button" class="mode-btn active" id="modeStrictBtn" aria-pressed="true">🛡️ 2%・10pips 徹底</button>
+          <button type="button" class="mode-btn" id="modeFreeBtn" aria-pressed="false">自由設定</button>
+        </div>
+        <p class="mode-note" id="modeNote">🔒 許容リスク2%・損切り10pipsに固定。証拠金の80%以内に自動ブレーキをかけます。</p>
+
         <div class="field">
-          <div class="field-head"><label for="balance">口座資金（円）</label></div>
+          <div class="field-head"><label for="balance">証拠金（円）<span class="label-sub">（取引に回す金額）</span></label></div>
           <input id="balance" type="number" inputmode="numeric" value="500000" step="10000" min="1000">
           <div class="chips" data-target="balance">
             <button type="button" class="chip" data-val="100000">10万</button>
@@ -511,10 +612,25 @@ window.SITE_CONFIG = {
           </div>
         </div>
 
+        <!-- 証拠金余力ガード（徹底モードのみ） -->
+        <div class="guard-toggle" id="guardRow">
+          <label class="guard-switch" for="guardOn">
+            <input id="guardOn" type="checkbox" checked>
+            <span class="guard-track" aria-hidden="true"><span class="guard-knob"></span></span>
+            <span class="guard-copy">
+              <strong>🛡️ 証拠金余力ガード</strong>
+              <small>必要証拠金を証拠金の80%以内に抑える（余力20%確保）</small>
+            </span>
+          </label>
+        </div>
+
         <div class="field">
           <div class="field-head">
             <label for="riskPct">1回の許容リスク（%）</label>
-            <span class="unit-hint">目安: 1〜2%</span>
+            <span class="head-meta">
+              <span class="unit-hint" id="riskHint">目安: 1〜2%</span>
+              <span class="lock-badge" id="riskLockBadge" hidden>🔒 2%ルール徹底</span>
+            </span>
           </div>
           <input id="riskPct" type="number" inputmode="decimal" value="2" step="0.5" min="0.1" max="50">
           <div class="chips" data-target="riskPct">
@@ -527,8 +643,11 @@ window.SITE_CONFIG = {
 
         <div class="row2">
           <div class="field">
-            <div class="field-head"><label for="slPips">損切り幅（pips）</label></div>
-            <input id="slPips" type="number" inputmode="decimal" value="20" step="1" min="1">
+            <div class="field-head">
+              <label for="slPips">損切り幅（pips）</label>
+              <span class="lock-badge" id="slLockBadge" hidden>🔒 10pips徹底</span>
+            </div>
+            <input id="slPips" type="number" inputmode="decimal" value="10" step="1" min="1">
             <div class="chips" data-target="slPips">
               <button type="button" class="chip" data-val="10">10</button>
               <button type="button" class="chip" data-val="20">20</button>
@@ -552,7 +671,7 @@ window.SITE_CONFIG = {
         <div class="row2" style="margin-top:14px;">
           <div class="field">
             <div class="field-head"><label for="rate">想定レート（円）</label></div>
-            <input id="rate" type="number" inputmode="decimal" value="150" step="0.5" min="1">
+            <input id="rate" type="number" inputmode="decimal" value="161" step="0.5" min="1">
           </div>
           <div class="field">
             <div class="field-head"><label for="maxLev">最大レバレッジ</label></div>
@@ -583,27 +702,28 @@ window.SITE_CONFIG = {
       <div class="steps">
         <div class="step">
           <div class="step-n">1</div>
-          <p><strong>口座資金と許容リスクを入れる</strong></p>
-          <p>例：資金50万円・リスク2%なら、1回の許容損失は1万円です。</p>
+          <p><strong>証拠金とモードを確認する</strong></p>
+          <p>例：証拠金50万円・2%ルールなら、1回の許容損失は1万円。🛡️徹底モードでは損切りも10pipsに固定です。</p>
         </div>
         <div class="step">
           <div class="step-n">2</div>
           <p><strong>損切り幅と利確目標を入れる</strong></p>
-          <p>損切り幅は、直近の高値・安値など根拠のある位置までのpipsで。迷ったら20pips前後から。</p>
+          <p>徹底モードは損切り10pips固定。自由設定なら直近の高値・安値など根拠のある位置までのpipsで。</p>
         </div>
         <div class="step">
           <div class="step-n">3</div>
-          <p><strong>表示されたロットで発注する</strong></p>
-          <p>必要証拠金と実効レバレッジを確認してから。連敗時の残高もあわせて見ておくと安心です。</p>
+          <p><strong>表示された適正ロットで発注する</strong></p>
+          <p>証拠金使用率と余力、連敗時の残高もあわせて見ておくと安心です。</p>
         </div>
       </div>
       <details class="assume">
         <summary>計算の前提（クリックで開く）</summary>
         <ul>
-          <li>ドル円は1pip = 0.01円として計算しています。</li>
-          <li>ロットは「許容損失 ÷（損切り幅 × 0.01円）」と「証拠金の上限」の小さい方で、1,000通貨（1,000通貨口座は100通貨）単位に切り捨てています。</li>
+          <li>ドル円は1pip = 0.01円として計算しています。1 Lot = 10,000通貨のとき、1 Lot×1pipの値動きは100円です（1 Lotの通貨単位は設定で変更可）。</li>
+          <li>ロットは「許容損失 ÷（損切り幅 × 0.01円）」の理論ロットと「証拠金の上限」の小さい方で、0.01 Lot（1万通貨なら100通貨）単位に安全側へ切り捨てています。</li>
+          <li>🛡️徹底モードの証拠金余力ガードONでは、必要証拠金が証拠金の80%以内（余力20%確保）になるよう上限をかけます。ガードOFF・自由設定では従来どおり証拠金の100%までです。</li>
           <li>必要証拠金 = 通貨数 × 想定レート ÷ レバレッジ。実際の必要証拠金は各社の条件で異なります。</li>
-          <li>スプレッド・スワップ・手数料・スリッページは含みません。連敗シミュレーションは同じリスク%で複利計算しています。</li>
+          <li>スプレッド・スワップ・手数料・スリッページは含みません。連敗シミュレーションは同じ実質リスク（1回の損失額 ÷ 証拠金）で複利計算しています。</li>
         </ul>
       </details>
     </section>
@@ -723,9 +843,9 @@ window.SITE_CONFIG = {
   var DEFAULTS = {
     balance: '500000',
     riskPct: '2',
-    slPips: '20',
+    slPips: '10',
     tpPips: '40',
-    rate: '150',
+    rate: '161',
     maxLev: '25',
     lotSize: '10000'
   };
@@ -735,6 +855,27 @@ window.SITE_CONFIG = {
   KEYS.forEach(function (k) {
     els[k] = document.getElementById(k);
   });
+
+  var elModeStrict = document.getElementById('modeStrictBtn');
+  var elModeFree = document.getElementById('modeFreeBtn');
+  var elModeNote = document.getElementById('modeNote');
+  var elGuardRow = document.getElementById('guardRow');
+  var elGuardOn = document.getElementById('guardOn');
+  var elRiskLock = document.getElementById('riskLockBadge');
+  var elSlLock = document.getElementById('slLockBadge');
+  var elRiskHint = document.getElementById('riskHint');
+  var elGuardBanner = document.getElementById('guardBanner');
+  var elGuardDetail = document.getElementById('guardDetail');
+  var elRiskSub = document.getElementById('riskSub');
+  var elRewardSub = document.getElementById('rewardSub');
+  var elUsagePct = document.getElementById('usagePct');
+  var elUsageLeft = document.getElementById('usageLeft');
+  var elUsageFill = document.getElementById('usageFill');
+  var elUsageTrack = document.getElementById('usageTrack');
+  var elLeft5 = document.getElementById('left5');
+  var elLeft10 = document.getElementById('left10');
+  var elLeft5yen = document.getElementById('left5yen');
+  var elLeft10yen = document.getElementById('left10yen');
 
   /* ---------- 端末内保存（失敗しても計算は続く） ---------- */
   var store = {
@@ -756,6 +897,64 @@ window.SITE_CONFIG = {
     if (saved !== null && saved !== '') els[k].value = saved;
   });
 
+  /* ---------- モード（🛡️ 2%・10pips 徹底 / 自由設定） ---------- */
+  var state = {
+    mode: store.get('mode') === 'free' ? 'free' : 'strict',
+    guard: store.get('guard') === '0' ? false : true
+  };
+
+  function disableChips(target, disabled) {
+    var group = document.querySelector('.chips[data-target="' + target + '"]');
+    if (!group) return;
+    group.querySelectorAll('.chip').forEach(function (b) { b.disabled = disabled; });
+  }
+
+  function applyModeUI() {
+    var strict = state.mode === 'strict';
+    elModeStrict.classList.toggle('active', strict);
+    elModeStrict.setAttribute('aria-pressed', strict ? 'true' : 'false');
+    elModeFree.classList.toggle('active', !strict);
+    elModeFree.setAttribute('aria-pressed', !strict ? 'true' : 'false');
+
+    els.riskPct.disabled = strict;
+    els.slPips.disabled = strict;
+    disableChips('riskPct', strict);
+    disableChips('slPips', strict);
+    elRiskLock.hidden = !strict;
+    elSlLock.hidden = !strict;
+    elRiskHint.hidden = strict;
+    elGuardRow.hidden = !strict;
+    elGuardOn.checked = state.guard;
+
+    elModeNote.textContent = strict
+      ? '🔒 許容リスク2%・損切り10pipsに固定。証拠金の80%以内に自動ブレーキをかけます。'
+      : '許容リスク・損切り幅・利確幅を自由に調整できます。';
+
+    if (strict) {
+      els.riskPct.value = '2';
+      els.slPips.value = '10';
+      store.set('riskPct', '2');
+      store.set('slPips', '10');
+    }
+  }
+
+  function setMode(mode) {
+    if (state.mode === mode) return;
+    state.mode = mode;
+    store.set('mode', mode);
+    applyModeUI();
+    calc();
+  }
+
+  elModeStrict.addEventListener('click', function () { setMode('strict'); });
+  elModeFree.addEventListener('click', function () { setMode('free'); });
+
+  elGuardOn.addEventListener('change', function () {
+    state.guard = elGuardOn.checked;
+    store.set('guard', state.guard ? '1' : '0');
+    calc();
+  });
+
   /* ---------- 表示用ヘルパー ---------- */
   function fmtYen(n) {
     if (!isFinite(n)) return '—';
@@ -763,6 +962,10 @@ window.SITE_CONFIG = {
   }
   function fmtNum(n) {
     return Number(n).toLocaleString('ja-JP');
+  }
+  function fmtPctOf(part, whole) {
+    if (!(whole > 0)) return '—';
+    return ((part / whole) * 100).toFixed(1) + '%';
   }
   var toastTimer = null;
   function toast(msg) {
@@ -790,29 +993,44 @@ window.SITE_CONFIG = {
     var riskPct = Math.max(0, Number(els.riskPct.value) || 0);
     var slPips = Math.max(0.1, Number(els.slPips.value) || 1);
     var tpPips = Math.max(0, Number(els.tpPips.value) || 0);
-    var rate = Math.max(1, Number(els.rate.value) || 150);
+    var rate = Math.max(1, Number(els.rate.value) || 161);
     var maxLev = Math.max(1, Number(els.maxLev.value) || 25);
     var lotSize = Number(els.lotSize.value) || 10000;
 
-    // ドル円（円建て）：1pip = 0.01円 / 1通貨
+    var strict = state.mode === 'strict';
+    var guardOn = strict && state.guard;
+
+    // ドル円（円建て）：1pip = 0.01円 / 1通貨。1万通貨 = 1 Lot のとき 1 Lot × 1pip = 100円
     var riskBudget = balance * (riskPct / 100);
     var lossPerUnitAtSL = slPips * 0.01;
-    var unitsByRisk = riskBudget / lossPerUnitAtSL;
+    var unitsByRiskRaw = lossPerUnitAtSL > 0 ? riskBudget / lossPerUnitAtSL : 0;
 
-    // 証拠金上限：通貨数 × レート ÷ レバレッジ <= 残高
-    var maxUnitsByMargin = (balance * maxLev) / rate;
+    // 0.01 Lot 単位（1万通貨なら 100通貨単位）で安全側に切り捨て
+    var step = lotSize >= 10000 ? lotSize / 100 : 100;
+    function floorStep(u) {
+      return Math.max(0, Math.floor((u + 1e-9) / step) * step);
+    }
+    var unitsByRisk = floorStep(unitsByRiskRaw);
 
-    // 1,000通貨（1,000通貨口座は100通貨）単位で切り捨て
-    var step = lotSize >= 10000 ? 1000 : 100;
-    var rawUnits = Math.min(unitsByRisk, maxUnitsByMargin);
-    var safeUnits = Math.max(0, Math.floor(rawUnits / step) * step);
+    // 証拠金の上限：余力ガードONなら 80%（余力20%確保）、ガードOFF・自由設定なら 100%
+    var marginCapPct = guardOn ? 80 : 100;
+    var unitsByMarginRaw = (balance * (marginCapPct / 100) * maxLev) / rate;
+    var unitsByMargin = floorStep(unitsByMarginRaw);
 
+    var theoreticalLots = unitsByRisk / lotSize;
+    var guardActive = guardOn && unitsByRiskRaw > unitsByMarginRaw + 1e-9;
+
+    var safeUnits = Math.min(unitsByRisk, unitsByMargin);
     var lots = safeUnits / lotSize;
     var actualRisk = safeUnits * slPips * 0.01;
     var actualReward = safeUnits * tpPips * 0.01;
     var reqMargin = (safeUnits * rate) / maxLev;
+    var usagePct = balance > 0 ? (reqMargin / balance) * 100 : 0;
+    var marginLeft = balance - reqMargin;
     var effLev = balance > 0 ? (safeUnits * rate) / balance : 0;
     var rr = slPips > 0 ? tpPips / slPips : 0;
+    var actualRiskPct = balance > 0 ? (actualRisk / balance) * 100 : 0;
+    var rrText = rr > 0 ? rr.toFixed(rr >= 10 ? 0 : 1) : '—';
 
     var lotUnitText = lotSize >= 10000
       ? (lotSize / 10000) + '万通貨'
@@ -822,10 +1040,42 @@ window.SITE_CONFIG = {
     document.getElementById('recLots').textContent = lots.toFixed(2) + ' Lot';
     document.getElementById('recUnits').textContent =
       fmtNum(safeUnits) + ' 通貨（' + (safeUnits / 10000).toFixed(2) + '万通貨）';
-    document.getElementById('recRr').textContent =
-      '損益レシオ 1 : ' + (rr > 0 ? rr.toFixed(rr >= 10 ? 0 : 1) : '—');
+    document.getElementById('recRr').textContent = '損益レシオ 1 : ' + rrText;
+
+    if (guardActive) {
+      elGuardDetail.textContent =
+        '理論 ' + theoreticalLots.toFixed(2) + ' Lot → ' + lots.toFixed(2) + ' Lot' +
+        '（証拠金使用率80%上限・実質リスク ' + actualRiskPct.toFixed(2) + '%）';
+      elGuardBanner.hidden = false;
+    } else {
+      elGuardBanner.hidden = true;
+    }
+
+    // 証拠金使用率バー（0〜60% 緑／60〜85% 琥珀／85%〜 赤）＋余力
+    elUsagePct.textContent = usagePct.toFixed(1) + '%';
+    elUsageLeft.textContent = fmtYen(Math.max(0, marginLeft));
+    var usageClamped = Math.max(0, Math.min(100, usagePct));
+    elUsageFill.style.width = usageClamped.toFixed(1) + '%';
+    elUsageFill.classList.toggle('amber', usagePct > 60 && usagePct <= 85);
+    elUsageFill.classList.toggle('red', usagePct > 85);
+    elUsageTrack.setAttribute('aria-valuenow', String(Math.round(usagePct)));
+
+    // 資金ダメージ可視化：実質リスク（1回の損失額 ÷ 証拠金）で複利計算
+    var lossRate = Math.min(actualRiskPct, 100) / 100;
+    function remainAfter(n) {
+      return balance * Math.pow(1 - lossRate, n);
+    }
+    var rem5 = remainAfter(5);
+    var rem10 = remainAfter(10);
+    elLeft5.textContent = fmtPctOf(rem5, balance);
+    elLeft10.textContent = fmtPctOf(rem10, balance);
+    elLeft5yen.textContent = fmtYen(rem5);
+    elLeft10yen.textContent = fmtYen(rem10);
+
     document.getElementById('riskYen').textContent = '-' + fmtYen(actualRisk);
+    elRiskSub.innerHTML = '実質リスク <b>' + actualRiskPct.toFixed(2) + '%</b>';
     document.getElementById('rewardYen').textContent = '+' + fmtYen(actualReward);
+    elRewardSub.innerHTML = '利確 ' + tpPips + 'pips・損益比 <b>1 : ' + rrText + '</b>';
     document.getElementById('marginLabel').textContent = '必要証拠金（' + maxLev + '倍）';
     document.getElementById('marginYen').textContent = fmtYen(reqMargin);
     document.getElementById('effLev').textContent = effLev.toFixed(2) + ' 倍';
@@ -836,10 +1086,12 @@ window.SITE_CONFIG = {
     dangerBox.classList.remove('show');
 
     if (safeUnits === 0) {
-      dangerBox.textContent = '⚠ 入力条件では、証拠金の範囲で建てられるロットがありません。資金を増やすか、損切り幅を見直してください。';
+      dangerBox.textContent = '⚠ 入力条件では、証拠金の範囲で建てられるロットがありません。証拠金を増やすか、損切り幅を見直してください。';
       dangerBox.classList.add('show');
-    } else if (unitsByRisk > maxUnitsByMargin) {
-      dangerBox.textContent = '⚠ 証拠金の上限に達したため、ロットを証拠金基準に抑えています（損切り幅が狭いか、リスク％が高めです）。';
+    } else if (!guardActive && unitsByRiskRaw > unitsByMarginRaw) {
+      dangerBox.textContent = strict
+        ? '⚠ 証拠金上限（100%）に達したためロットを抑えています。🛡️ 証拠金余力ガードをONにすると使用率80%以内に抑えられます。'
+        : '⚠ 証拠金の上限に達したため、ロットを証拠金基準に抑えています（損切り幅が狭いか、リスク％が高めです）。';
       dangerBox.classList.add('show');
     } else if (riskPct > 3) {
       warnBox.textContent = '⚠ 1回のリスクが3%を超えています。連敗時の資金減少が急になりやすい水準です。';
@@ -849,10 +1101,10 @@ window.SITE_CONFIG = {
       warnBox.classList.add('show');
     }
 
-    // 連敗シミュレーション（同じリスク％で複利）
+    // 連敗シミュレーション（同じ実質リスクで複利）
     var streaks = [3, 5, 10, 20];
     var rows = streaks.map(function (n) {
-      var rem = balance * Math.pow(1 - Math.min(riskPct, 100) / 100, n);
+      var rem = remainAfter(n);
       var drop = balance > 0 ? ((balance - rem) / balance) * 100 : 0;
       return '<tr><td>' + n + '連敗後</td><td>' + fmtYen(rem) +
              '</td><td class="drop">-' + drop.toFixed(1) + '%</td></tr>';
@@ -860,6 +1112,9 @@ window.SITE_CONFIG = {
     document.getElementById('ddBody').innerHTML = rows.join('');
 
     last = {
+      mode: state.mode,
+      guardOn: guardOn,
+      guardActive: guardActive,
       balance: balance,
       riskPct: riskPct,
       riskBudget: riskBudget,
@@ -867,12 +1122,16 @@ window.SITE_CONFIG = {
       tpPips: tpPips,
       lots: lots.toFixed(2),
       units: safeUnits,
-      lotsRaw: lots,
+      theoreticalLots: theoreticalLots,
       margin: reqMargin,
+      usagePct: usagePct,
+      marginLeft: marginLeft,
       effLev: effLev,
       lev: maxLev,
       actualRisk: actualRisk,
-      actualReward: actualReward
+      actualReward: actualReward,
+      actualRiskPct: actualRiskPct,
+      rrText: rrText
     };
 
     updateChips();
@@ -901,10 +1160,16 @@ window.SITE_CONFIG = {
       els[k].value = DEFAULTS[k];
       store.set(k, DEFAULTS[k]);
     });
+    state.mode = 'strict';
+    state.guard = true;
+    store.set('mode', 'strict');
+    store.set('guard', '1');
+    applyModeUI();
     calc();
     toast('初期値に戻しました');
   });
 
+  applyModeUI();
   calc();
 
   /* ---------- 共有URL ---------- */
@@ -919,12 +1184,18 @@ window.SITE_CONFIG = {
   function buildResultText() {
     if (!last) return '';
     var lines = [
-      'ドル円 ロット計算',
-      '口座資金 ' + fmtYen(last.balance) + ' / 許容リスク ' + last.riskPct + '%（' + fmtYen(last.riskBudget) + '）',
+      'ドル円 ロット計算' + (last.mode === 'strict' ? '（🛡️ 2%・10pips 徹底モード）' : ''),
+      '証拠金 ' + fmtYen(last.balance) + ' / 許容リスク ' + last.riskPct + '%（' + fmtYen(last.riskBudget) + '）',
       '損切り ' + last.slPips + 'pips ・ 利確 ' + last.tpPips + 'pips',
-      '推奨ロット ' + last.lots + ' Lot（' + fmtNum(last.units) + '通貨）',
-      '必要証拠金 ' + fmtYen(last.margin) + '（' + last.lev + '倍） / 実効レバレッジ ' + last.effLev.toFixed(2) + '倍'
+      '推奨適正ロット ' + last.lots + ' Lot（' + fmtNum(last.units) + '通貨）',
+      '1回の最大損失 ' + fmtYen(last.actualRisk) + '（実質リスク ' + last.actualRiskPct.toFixed(2) + '%）',
+      '必要証拠金 ' + fmtYen(last.margin) + '（' + last.lev + '倍・使用率 ' + last.usagePct.toFixed(1) + '%・余力 ' +
+        fmtYen(Math.max(0, last.marginLeft)) + '） / 実効レバレッジ ' + last.effLev.toFixed(2) + '倍'
     ];
+    if (last.guardActive) {
+      lines.push('🛡️ 証拠金安全ガード作動中：理論 ' + last.theoreticalLots.toFixed(2) + ' Lot → ' + last.lots +
+        ' Lot（証拠金使用率80%上限・実質リスク ' + last.actualRiskPct.toFixed(2) + '%）');
+    }
     var url = shareUrl();
     if (url) lines.push(url);
     return lines.join('\n');
@@ -1012,5 +1283,6 @@ window.SITE_CONFIG = {
   })();
 })();
 </script>
+
 </body>
 </html>
