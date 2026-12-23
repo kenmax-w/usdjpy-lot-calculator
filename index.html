@@ -613,6 +613,34 @@ window.SITE_CONFIG = {
         <div class="hero-sub" id="recUnits">62,100 通貨（6.21万通貨）</div>
         <div class="hero-sub" id="recRr" style="margin-top:2px;">損益レシオ 1 : 4.0</div>
 
+        <!-- RESULT-CTA:START -->
+        <!-- 計算結果直下のDMM FX導線（手動管理）。A8.net公式テキスト広告のURL・文言は改変禁止（UTM付与なし）／1x1計測imgはFUNNEL側の既存1枚に集約し二重設置しない -->
+        <style id="lotResultCtaStyle">
+          .lot-rcta { margin: 12px 0 0; padding: 9px 11px 8px; border-radius: 12px; border: 1px solid rgba(245, 196, 81, 0.55); background: linear-gradient(135deg, #101b30 0%, #070b14 100%); color: #f4f7fb; font-family: var(--sans, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif); text-align: left; }
+          .lot-rcta * { box-sizing: border-box; }
+          .lot-rcta-head { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; margin: 0; }
+          .lot-rcta-pr { flex: 0 0 auto; display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 4px; background: #f5c451; color: #0b0f17; font-size: 9.5px; font-weight: 900; letter-spacing: 0.08em; line-height: 1.5; }
+          .lot-rcta-lead { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 700; line-height: 1.5; color: #f4f7fb; }
+          .lot-rcta-lead b { color: #f5c451; font-weight: 900; }
+          .lot-rcta-link { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 38px; margin-top: 7px; padding: 7px 10px; border-radius: 10px; background: linear-gradient(135deg, #f5c451 0%, #d4a02c 100%); color: #0b0f17; text-decoration: none; font-size: 12.5px; font-weight: 900; line-height: 1.4; text-align: center; box-shadow: 0 6px 16px rgba(245, 196, 81, 0.18); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+          .lot-rcta-link:hover { transform: translateY(-1px); box-shadow: 0 9px 20px rgba(245, 196, 81, 0.26); }
+          .lot-rcta-link:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+          .lot-rcta-note { margin: 5px 0 0; font-size: 9.5px; line-height: 1.5; color: #9fb0c7; text-wrap: pretty; }
+          @media (max-width: 560px) {
+            .lot-rcta { padding: 9px 10px 8px; }
+            .lot-rcta-link { min-height: 42px; padding: 7px 8px; font-size: 11px; }
+          }
+        </style>
+        <div class="lot-rcta" id="lotResultCta" role="note" aria-label="PR｜国内FX口座の紹介">
+          <p class="lot-rcta-head">
+            <span class="lot-rcta-pr">PR</span>
+            <span class="lot-rcta-lead">このロット数で取引を試すなら、<b>国内FX口座</b></span>
+          </p>
+          <a class="lot-rcta-link" id="lotResultCtaLink" href="https://px.a8.net/svt/ejp?a8mat=4BIWSI+3C9KZ6+1WP2+6JC82" target="_blank" rel="nofollow noopener noreferrer" data-result-cta="affiliate">【PR】【DMM FX】アカウント登録のお申込みはこちら</a>
+          <p class="lot-rcta-note">※FXは元本割れリスクがあります。スプレッド等の条件は公式サイトでご確認ください。</p>
+        </div>
+        <!-- RESULT-CTA:END -->
+
         <div class="guard-banner" id="guardBanner"><strong>🛡️ 証拠金安全ガード作動中</strong>：<span id="guardDetail">理論 10.00 Lot → 6.21 Lot（証拠金使用率80%上限・実質リスク 1.24%）</span></div>
 
         <div class="usage" id="usageBox">
